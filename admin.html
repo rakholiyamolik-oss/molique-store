@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoliQue Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero mini-hero">
+    <nav class="nav wrap">
+      <h1 class="brand"><a class="brand-link" href="./index.html">MoliQue</a><span>Admin</span></h1>
+      <div class="nav-actions">
+        <button id="logout-btn" class="cart-toggle hidden" type="button">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap admin-page">
+    <section id="login-panel" class="admin-card auth-card">
+      <h3>Admin Login</h3>
+      <form id="login-form" class="admin-form auth-form">
+        <label>
+          Username
+          <input id="login-username" type="text" required />
+        </label>
+        <label>
+          Password
+          <input id="login-password" type="password" required />
+        </label>
+        <button class="cta" type="submit">Login</button>
+        <p id="login-status" class="form-status"></p>
+      </form>
+      <p class="hint-text">Default: <code>admin</code> / <code>admin123</code></p>
+    </section>
+
+    <section id="admin-dashboard" class="hidden">
+      <div class="admin-tabs">
+        <button id="tab-products" type="button" class="menu-link active">Products</button>
+        <button id="tab-add-product" type="button" class="menu-link">Add Product</button>
+      </div>
+
+      <section id="products-page">
+        <article class="admin-card">
+          <h3>Products</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Stock</th>
+                  <th>Page</th>
+                  <th>Home</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="products-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <section class="admin-card orders-card">
+          <h3>Orders</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Email</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Placed</th>
+                </tr>
+              </thead>
+              <tbody id="orders-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="add-product-page" class="hidden">
+        <article class="admin-card">
+          <h3 id="form-title">Add Product</h3>
+          <form id="product-form" class="admin-form">
+            <input type="hidden" id="product-id" />
+            <input type="hidden" id="image" />
+
+            <label>
+              Product name
+              <input id="name" type="text" required />
+            </label>
+
+            <label>
+              Price (INR)
+              <input id="price" type="number" step="0.01" min="0" required />
+            </label>
+
+            <label>
+              Category
+              <select id="category" required>
+                <option value="t-shirt">T-Shirt</option>
+                <option value="hoodie">Hoodie</option>
+              </select>
+            </label>
+
+            <label>
+              Description
+              <textarea id="description" rows="3" required></textarea>
+            </label>
+
+            <label>
+              Details
+              <textarea id="details" rows="3" required></textarea>
+            </label>
+
+            <label>
+              Badge
+              <input id="badge" type="text" required />
+            </label>
+
+            <label>
+              Upload image
+              <input id="image-upload" type="file" accept="image/*" />
+            </label>
+            <img id="image-preview" class="admin-image-preview hidden" alt="Product preview" />
+
+            <label>
+              Stock
+              <input id="stock" type="number" min="0" step="1" required />
+            </label>
+            <label>
+              Display page
+              <select id="display-page" required>
+                <option value="fan-collections">Fan Collections</option>
+                <option value="slogans">Slogans</option>
+                <option value="character">Character</option>
+              </select>
+            </label>
+            <label>
+              Show on Home
+              <select id="show-home" required>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </label>
+
+            <div class="admin-actions">
+              <button class="cta" type="submit" id="save-btn">Save Product</button>
+              <button class="cart-toggle" type="button" id="reset-btn">Reset</button>
+            </div>
+            <p id="form-status" class="form-status"></p>
+          </form>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="./admin.js"></script>
+</body>
+</html>
