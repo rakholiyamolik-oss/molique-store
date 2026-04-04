@@ -48,16 +48,50 @@
     </section>
 
     <section class="admin-card">
+      <div id="auth-required">
+        <h3>Login or Create Account</h3>
+        <div class="admin-tabs">
+          <button id="auth-tab-login" type="button" class="menu-link active">Login</button>
+          <button id="auth-tab-register" type="button" class="menu-link">Create Account</button>
+        </div>
+
+        <form id="login-form" class="admin-form">
+          <label>
+            Email
+            <input id="login-email" type="email" required />
+          </label>
+          <label>
+            Password
+            <input id="login-password" type="password" required />
+          </label>
+          <button type="submit" class="cta">Login</button>
+        </form>
+
+        <form id="register-form" class="admin-form hidden">
+          <label>
+            Full Name
+            <input id="register-name" type="text" required />
+          </label>
+          <label>
+            Email (Valid)
+            <input id="register-email" type="email" required />
+          </label>
+          <label>
+            Password (min 6 chars)
+            <input id="register-password" type="password" minlength="6" required />
+          </label>
+          <button type="submit" class="cta">Create Account</button>
+        </form>
+        <p id="auth-status" class="form-status"></p>
+      </div>
+
+      <div id="checkout-auth-summary" class="hidden">
+        <p id="logged-user" class="hero-copy"></p>
+        <button id="logout-user-btn" class="cart-toggle" type="button">Logout</button>
+      </div>
+
       <h3>Shipping Details</h3>
       <form id="checkout-page-form" class="admin-form">
-        <label>
-          Full name
-          <input id="page-name" type="text" required />
-        </label>
-        <label>
-          Email
-          <input id="page-email" type="email" required />
-        </label>
         <label>
           Shipping address
           <textarea id="page-address" rows="3" required></textarea>

@@ -5,16 +5,39 @@ const totalEl = document.getElementById("checkout-total");
 const form = document.getElementById("checkout-page-form");
 const statusEl = document.getElementById("checkout-page-status");
 const placeOrderBtn = document.getElementById("place-order-btn");
-
-const nameInput = document.getElementById("page-name");
-const emailInput = document.getElementById("page-email");
 const addressInput = document.getElementById("page-address");
+
+const authRequired = document.getElementById("auth-required");
+const authSummary = document.getElementById("checkout-auth-summary");
+const loggedUserEl = document.getElementById("logged-user");
+const logoutUserBtn = document.getElementById("logout-user-btn");
+const authStatus = document.getElementById("auth-status");
+
+const authTabLogin = document.getElementById("auth-tab-login");
+const authTabRegister = document.getElementById("auth-tab-register");
+const loginForm = document.getElementById("login-form");
+const registerForm = document.getElementById("register-form");
+
+const loginEmail = document.getElementById("login-email");
+const loginPassword = document.getElementById("login-password");
+
+const registerName = document.getElementById("register-name");
+const registerEmail = document.getElementById("register-email");
+const registerPassword = document.getElementById("register-password");
 
 let products = [];
 let cart = {};
+let currentUser = null;
 
 function formatPrice(value) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(value);
+}
+
+async function fetchJson(url, options = {}) {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Request failed.");
+  return data;
 }
 
 function readCart() {
@@ -30,6 +53,26 @@ function readCart() {
 
 function writeCart(next) {
   localStorage.setItem(CART_KEY, JSON.stringify(next));
+}
+
+function setAuthMode(mode) {
+  const isLogin = mode === "login";
+  loginForm.classList.toggle("hidden", !isLogin);
+  registerForm.classList.toggle("hidden", isLogin);
+  authTabLogin.classList.toggle("active", isLogin);
+  authTabRegister.classList.toggle("active", !isLogin);
+  authStatus.textContent = "";
+}
+
+function updateAuthUI() {
+  const loggedIn = Boolean(currentUser);
+  authRequired.classList.toggle("hidden", loggedIn);
+  authSummary.classList.toggle("hidden", !loggedIn);
+  if (loggedIn) {
+    loggedUserEl.textContent = `Logged in as ${currentUser.fullName} (${currentUser.email})`;
+  }
+
+  render();
 }
 
 function getLineItems() {
@@ -60,7 +103,7 @@ function render() {
     return;
   }
 
-  placeOrderBtn.disabled = false;
+  placeOrderBtn.disabled = !currentUser;
 
   cartItemsEl.innerHTML = items
     .map(
@@ -113,8 +156,74 @@ async function loadProducts() {
   products = await response.json();
 }
 
+async function loadSession() {
+  const session = await fetchJson("/api/auth/session");
+  currentUser = session.authenticated ? session.user : null;
+  updateAuthUI();
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await fetchJson("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: loginEmail.value.trim(), password: loginPassword.value }),
+    });
+    loginPassword.value = "";
+    authStatus.textContent = "Login successful.";
+    authStatus.classList.remove("error-text");
+    await loadSession();
+  } catch (error) {
+    authStatus.textContent = error.message;
+    authStatus.classList.add("error-text");
+  }
+});
+
+registerForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await fetchJson("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullName: registerName.value.trim(),
+        email: registerEmail.value.trim(),
+        password: registerPassword.value,
+      }),
+    });
+    registerPassword.value = "";
+    authStatus.textContent = "Account created and logged in.";
+    authStatus.classList.remove("error-text");
+    await loadSession();
+  } catch (error) {
+    authStatus.textContent = error.message;
+    authStatus.classList.add("error-text");
+  }
+});
+
+logoutUserBtn.addEventListener("click", async () => {
+  try {
+    await fetchJson("/api/auth/logout", { method: "POST" });
+  } catch {
+    // ignore
+  }
+  currentUser = null;
+  updateAuthUI();
+});
+
+authTabLogin.addEventListener("click", () => setAuthMode("login"));
+
+authTabRegister.addEventListener("click", () => setAuthMode("register"));
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  if (!currentUser) {
+    statusEl.textContent = "Please login or create account first.";
+    statusEl.classList.add("error-text");
+    return;
+  }
 
   const items = getLineItems().map((item) => ({
     productId: item.product.id,
@@ -131,19 +240,14 @@ form.addEventListener("submit", async (event) => {
   statusEl.textContent = "";
 
   try {
-    const response = await fetch("/api/orders", {
+    const result = await fetchJson("/api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        customerName: nameInput.value.trim(),
-        email: emailInput.value.trim(),
         shippingAddress: addressInput.value.trim(),
         items,
       }),
     });
-
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Could not place order.");
 
     cart = {};
     writeCart(cart);
@@ -172,10 +276,11 @@ cartItemsEl.addEventListener("click", (event) => {
 
 async function init() {
   cart = readCart();
+  setAuthMode("login");
 
   try {
     await loadProducts();
-    render();
+    await loadSession();
   } catch {
     cartItemsEl.innerHTML = '<p class="empty-state">Could not load products. Please refresh.</p>';
     placeOrderBtn.disabled = true;
