@@ -12,6 +12,7 @@
 <body>
   <header class="hero mini-hero">
     <nav class="nav wrap">
+      <button id="menu-toggle" class="hamburger-btn" aria-label="Open menu">&#9776;</button>
       <h1 class="brand"><a class="brand-link" href="./index.html">MoliQue</a></h1>
       <div class="nav-actions">
         <a class="menu-link" href="./index.html">Home</a>
@@ -23,6 +24,21 @@
       </div>
     </nav>
   </header>
+  <div id="menu-overlay" class="menu-overlay hidden"></div>
+  <aside id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-header">
+      <strong>Menu</strong>
+      <button id="menu-close" class="menu-close" aria-label="Close menu">X</button>
+    </div>
+    <nav class="mobile-menu-links">
+      <a class="menu-link" href="./index.html">Home</a>
+      <a class="menu-link" href="./fan-collections.html">Fan Collections</a>
+      <a class="menu-link" href="./slogans.html">Slogans</a>
+      <a class="menu-link" href="./character.html">Character</a>
+      <a class="menu-link" href="./about.html">About Us</a>
+      <a class="cart-toggle" href="./checkout.html">Cart</a>
+    </nav>
+  </aside>
 
   <main class="wrap product-page" id="product-page">
     <p>Loading product...</p>
@@ -32,6 +48,7 @@
     <div class="wrap footer-content">Location: Surat</div>
   </footer>
 
+  <script src="./mobile-menu.js"></script>
   <script src="./product.js"></script>
 </body>
 </html>
