@@ -19,10 +19,11 @@ body {
   font-family: "IBM Plex Sans", sans-serif;
   color: var(--text);
   background: radial-gradient(circle at 10% 8%, #ffffff 0, #fff1f3 45%, #ffe7eb 100%);
+  overflow-x: hidden;
 }
 
 .wrap {
-  width: min(1100px, 92vw);
+  width: min(1100px, 94vw);
   margin: 0 auto;
 }
 
@@ -626,12 +627,66 @@ label {
 }
 
 @media (max-width: 720px) {
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .brand {
+    font-size: 1.45rem;
+  }
+
   .hero h2 {
-    font-size: 2rem;
+    font-size: 1.65rem;
+    max-width: 100%;
+  }
+
+  .hero-content {
+    padding-top: 1.2rem;
+  }
+
+  .hero-copy {
+    margin-bottom: 0.9rem;
+  }
+
+  .nav-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-link,
+  .cart-toggle {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.55rem;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 0.75rem;
+  }
+
+  .product-image {
+    height: 150px;
+  }
+
+  .page-title {
+    font-size: 1.55rem;
   }
 
   .filters {
     grid-template-columns: 1fr;
+    margin-bottom: 1rem;
   }
 
   .product-layout {
@@ -649,5 +704,35 @@ label {
 
   .checkout-layout {
     grid-template-columns: 1fr;
+  }
+
+  .checkout-item-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .checkout-item-row strong {
+    align-self: flex-end;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-link,
+  .cart-toggle {
+    font-size: 0.81rem;
+  }
+
+  .footer-content {
+    font-size: 0.9rem;
   }
 }
